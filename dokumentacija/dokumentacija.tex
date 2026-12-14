@@ -1,0 +1,434 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[slovene]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue!50!black,citecolor=black}
+\renewcommand{\figurename}{Slika}
+\renewcommand{\tablename}{Tabela}
+\renewcommand{\contentsname}{Kazalo}
+\setlist{itemsep=2pt,topsep=4pt}
+\graphicspath{{slike/}}
+
+\newcommand{\dat}[1]{\texttt{#1}}
+
+\title{ManaVault: dokumentacija spletne strani}
+\author{Davor Orehovec, Ian Pratnemer, Erik Ščernjavič Zadravec}
+\date{14.~december 2026}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{3cm}
+  {\Huge\bfseries ManaVault\par}
+  \vspace{0.6cm}
+  {\Large Dokumentacija spletne strani\par}
+  \vspace{2.5cm}
+  {\large Davor Orehovec\par
+  Ian Pratnemer\par
+  Erik Ščernjavič Zadravec\par}
+  \vfill
+  {\large 14.~december 2026\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{Opis spletne strani}
+%=====================================================================
+
+ManaVault je spletna stran za ljubitelje zbirateljske kartične igre
+\emph{Magic: The Gathering} (MTG). Na njej predstavljamo in prodajamo lastne,
+vnaprej sestavljene in preizkušene decke (komplete kart), ob tem pa
+gradimo skupnost igralcev na forumu. Trenutna različica je posvečena
+predvsem deckom v slogu \emph{Mono Red Aggro}, torej hitrim agresivnim
+rdečim deckom za različne formate (Standard, Modern, Commander in Pauper).
+
+Stran je statični prototip, izdelan v HTML in CSS. Prikazuje videz in
+potek uporabe končne rešitve, podatki na njej (decki, cene, teme na
+forumu, košarica) pa so vnaprej vpisani in se ne shranjujejo.
+
+Spletna stran ima sedem podstrani:
+
+\begin{itemize}
+  \item \textbf{Decki} (domača stran) -- katalog deckov s filtri in razvrščanjem;
+  \item \textbf{Podrobnosti decka} -- opis izbranega decka, cena, mana curve, seznam kart, strategija in komentarji;
+  \item \textbf{Košarica} -- izbrani decki, podatki za dostavo, način plačila in povzetek naročila;
+  \item \textbf{Forum} -- seznam tem, razvrščenih po kategorijah;
+  \item \textbf{Tema na forumu} -- prikaz posamezne (pripete) teme z objavo;
+  \item \textbf{Prijava} -- obrazec za prijavo v uporabniški račun;
+  \item \textbf{O nas} -- vizija, zgodovina in ponudba ManaVaulta ter kontakt.
+\end{itemize}
+
+%=====================================================================
+\section{Tehnični del}
+%=====================================================================
+
+\subsection{Struktura projekta}
+
+Repozitorij \dat{MTGDECKS-Magic-the-Gathering-decks-database} ima
+naslednjo strukturo:
+
+\begin{verbatim}
+MTGDECKS-Magic-the-Gathering-decks-database/
+|-- README.md
+|-- FUNKCIONALNOSTI.md
+|-- AI-Prompt.md
+|-- pregled obstoječih rešitev.tex
+|-- pregled obstoječih rešitev.pdf
+|-- zicni-modeli/
+|   |-- 00-navigacija.png
+|   |-- 01-seznam-deckov.png
+|   |-- 02-podrobnosti-decka.png
+|   |-- 03-kosarica.png
+|   |-- 04-forum.png
+|   `-- 05-prijava.png
+|-- spletna-stran/
+|   |-- index.html
+|   |-- deck.html
+|   |-- kosarica.html
+|   |-- forum.html
+|   |-- tema.html
+|   |-- prijava.html
+|   |-- o-nas.html
+|   `-- style.css
+`-- dokumentacija/
+    |-- dokumentacija.tex
+    |-- dokumentacija.pdf
+    `-- slike/   (posnetki zaslona vseh strani)
+\end{verbatim}
+
+Namen posameznih map in datotek je opisan v tabeli~\ref{tab:struktura}.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.6cm}X}
+    \toprule
+    \textbf{Mapa ali datoteka} & \textbf{Namen} \\
+    \midrule
+    \dat{README.md} & Predstavitev projekta ManaVault: kaj ponujamo, vizija in zgodovina. \\
+    \dat{FUNKCIONALNOSTI.md} & Seznam načrtovanih funkcionalnosti (F01--F19) z opisi in prioritetami. \\
+    \dat{AI-Prompt.md} & Navodilo, uporabljeno pri delu z orodjem umetne inteligence. \\
+    \dat{pregled obstoječih rešitev.tex}, \dat{.pdf} & Poročilo o pregledu sorodnih rešitev (Cardmarket, Card Kingdom, TCGplayer) v LaTeXu in prevedeni PDF. \\
+    \dat{zicni-modeli/} & Žični modeli (\emph{wireframes}) glavnih strani, iz katerih je nastala spletna stran. \\
+    \dat{spletna-stran/} & Izvorna koda spletne strani: sedem HTML strani in skupna datoteka s slogi. \\
+    \dat{spletna-stran/style.css} & Vsi slogi strani: barve, pisave, postavitev (CSS Grid, Flexbox), gumbi, kartice, obrazci in izbirni gumbi brez JavaScripta. \\
+    \dat{dokumentacija/} & Ta dokumentacija v LaTeXu, prevedeni PDF in posnetki zaslona. \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Namen map in datotek v repozitoriju.}
+  \label{tab:struktura}
+\end{table}
+
+\subsection{Opis strani in njihove povezave}
+
+Vse strani imajo enako zgradbo: \textbf{glavo} z logotipom, glavnim menijem
+(\emph{Decki}, \emph{Forum}, \emph{O nas}), iskalnim poljem ter gumboma
+\emph{Prijava} in \emph{Košarica}, nato \textbf{osrednjo vsebino} strani in
+\textbf{nogo} s povezavami \emph{O nas}, \emph{Kontakt}, \emph{Forum} in
+\emph{Moj račun}. V glavnem meniju je trenutni razdelek označen z zlato
+barvo (razred \dat{active}). Vse strani uporabljajo isto datoteko
+\dat{style.css}, zato je videz enoten.
+
+\begin{table}[H]
+  \centering
+  \small
+  \begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.3cm}X>{\raggedright\arraybackslash}p{4.2cm}}
+    \toprule
+    \textbf{Datoteka} & \textbf{Vsebina} & \textbf{Povezave na} \\
+    \midrule
+    \dat{index.html} & Uvodni pas, filtri (format, barve, najvišja cena), razvrščanje in mreža šestih deckov z oštevilčenjem strani. & \dat{deck.html} (gumb \emph{Podrobnosti}) \\
+    \dat{deck.html} & Slike kart, oznake, ocena, cena, količina, mana curve, barve, seznam kart, strategija in komentarji. & \dat{kosarica.html}, \dat{prijava.html}, \dat{index.html} (drobtinice) \\
+    \dat{kosarica.html} & Izdelki v košarici, podatki za dostavo, način plačila, koda za popust in povzetek naročila. & \dat{index.html} (\emph{Nadaljuj z nakupovanjem}) \\
+    \dat{forum.html} & Kategorije, iskanje po forumu in seznam tem; prva tema je pripeta. & \dat{tema.html}, \dat{prijava.html} (\emph{Nova tema}) \\
+    \dat{tema.html} & Pripeta tema z naslovom, oznakami in objavo uporabnika. & \dat{forum.html} (drobtinice, \emph{Nazaj na forum}) \\
+    \dat{prijava.html} & Obrazec za prijavo (e-pošta, geslo, \emph{Zapomni si me}), prijava z Googlom in povezava na registracijo. & \dat{forum.html} (po oddaji obrazca) \\
+    \dat{o-nas.html} & Vizija, zgodovina, ponudba in kontakt (sidro \dat{\#kontakt}). & \dat{index.html} (\emph{Oglej si decke}) \\
+    \bottomrule
+  \end{tabularx}
+  \caption{Pregled strani. Povezave v glavi in nogi so na vseh straneh enake, zato v stolpcu \emph{Povezave na} niso ponovljene.}
+  \label{tab:strani}
+\end{table}
+
+Povezave med stranmi prikazuje slika~\ref{fig:povezave}. Polne puščice
+so povezave v vsebini strani, črtkani okvir pa označuje strani, ki so
+dosegljive z vsake strani prek glave in noge.
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+      node distance=1.3cm and 1.6cm,
+      page/.style={draw,rounded corners,fill=orange!12,minimum width=2.6cm,minimum height=0.9cm,font=\small\ttfamily},
+      arr/.style={-{Stealth[length=2.2mm]},thick}]
+    \node[page] (index) {index.html};
+    \node[page, right=of index] (deck) {deck.html};
+    \node[page, right=of deck] (kos) {kosarica.html};
+    \node[page, below=of index] (forum) {forum.html};
+    \node[page, right=of forum] (tema) {tema.html};
+    \node[page, right=of tema] (prijava) {prijava.html};
+    \node[page, below=of forum] (onas) {o-nas.html};
+
+    \draw[arr] (index) -- node[above,font=\scriptsize]{Podrobnosti} (deck);
+    \draw[arr] (deck) -- node[above,font=\scriptsize]{Dodaj} (kos);
+    \draw[arr] (deck.south east) -- (prijava.north west);
+    \draw[arr] (kos.north) to[bend right=25] node[above,font=\scriptsize]{Nadaljuj z nakupovanjem} (index.north);
+    \draw[arr] (forum) to[bend left=12] (tema);
+    \draw[arr] (tema) to[bend left=12] (forum);
+    \draw[arr] (forum.south) to[bend right=28] node[below,font=\scriptsize]{Nova tema} (prijava.south);
+    \draw[arr] (prijava.south west) to[bend left=12] node[above,font=\scriptsize,pos=.25]{oddaja} (forum.south east);
+    \draw[arr] (onas.west) to[bend left=30] (index.west);
+
+    \node[draw,dashed,rounded corners,fit=(index)(forum)(onas)(prijava)(kos),inner sep=12pt] (box) {};
+    \node[font=\scriptsize,anchor=south east] at (box.south east) {glava in noga: Decki, Forum, O nas, Prijava, Košarica};
+  \end{tikzpicture}
+  \caption{Povezave med stranmi spletne strani ManaVault.}
+  \label{fig:povezave}
+\end{figure}
+
+\subsection{Uporabljene tehnologije in orodja}
+
+\begin{itemize}
+  \item \textbf{HTML5} -- zgradba vseh strani s semantičnimi elementi
+    (\dat{header}, \dat{nav}, \dat{main}, \dat{section}, \dat{article},
+    \dat{aside}, \dat{footer}) in jezikovno oznako \verb|lang="sl"|.
+  \item \textbf{CSS3} -- ena skupna datoteka \dat{style.css}. Uporabljene so
+    spremenljivke CSS (barvna paleta s temnim ozadjem in zlatimi poudarki),
+    postavitve \emph{CSS Grid} in \emph{Flexbox}, prehodi in animacije ob
+    prehodu z miško ter selektor \dat{:has()}, s katerim se izbrani filtri
+    in način plačila obarvajo brez JavaScripta. Mana curve in krožni graf
+    barv sta narisana samo s CSS.
+  \item \textbf{Google Fonts} -- pisavi \emph{Cinzel} (naslovi in logotip) in
+    \emph{Inter} (besedilo).
+  \item \textbf{Scryfall API} -- slike kart se nalagajo neposredno s strežnika
+    \dat{api.scryfall.com} glede na ime karte, zato jih ni treba hraniti v
+    repozitoriju. Če slika ni na voljo, se namesto nje prikaže barvni
+    nadomestni motiv.
+  \item \textbf{Git in GitHub} -- upravljanje različic in skupno delo v
+    repozitoriju.
+  \item \textbf{Markdown} -- opisi projekta in funkcionalnosti
+    (\dat{README.md}, \dat{FUNKCIONALNOSTI.md}).
+  \item \textbf{LaTeX} -- poročilo o pregledu obstoječih rešitev in ta
+    dokumentacija.
+  \item \textbf{Urejevalnik kode in spletni brskalnik} -- za pisanje in
+    sprotno preverjanje strani.
+\end{itemize}
+
+Stran ne uporablja JavaScripta, ogrodij ali strežniškega dela, zato je ni
+treba nameščati ali prevajati.
+
+\subsection{Prenos projekta in odpiranje strani}
+
+\paragraph{1. Prenos repozitorija.} Projekt lahko prenesemo na dva načina:
+\begin{itemize}
+  \item z Gitom (če je nameščen):
+\begin{verbatim}
+git clone https://github.com/<uporabnik>/
+          MTGDECKS-Magic-the-Gathering-decks-database.git
+\end{verbatim}
+    (ukaz vpišemo v eni vrstici)
+    kjer \dat{<uporabnik>} zamenjamo z imenom lastnika repozitorija;
+  \item brez Gita: na strani repozitorija na GitHubu kliknemo
+    \emph{Code} $\rightarrow$ \emph{Download ZIP} in arhiv razširimo.
+\end{itemize}
+
+\paragraph{2. Odpiranje strani.} V mapi \dat{spletna-stran} dvakrat kliknemo
+datoteko \dat{index.html}. Stran se odpre v privzetem brskalniku in z nje
+se lahko premikamo na vse ostale strani.
+
+\paragraph{3. (Neobvezno) Lokalni strežnik.} Stran lahko odpremo tudi prek
+lokalnega strežnika, na primer s Pythonom:
+\begin{verbatim}
+cd MTGDECKS-Magic-the-Gathering-decks-database/spletna-stran
+python -m http.server 8000
+\end{verbatim}
+Nato v brskalniku odpremo naslov \url{http://localhost:8000}.
+
+\paragraph{Opomba.} Za pravilen prikaz pisav in slik kart potrebujemo
+internetno povezavo, saj se nalagajo z Google Fonts in Scryfalla. Brez
+povezave stran deluje, le da se prikažejo nadomestne pisave in barvni
+motivi namesto slik kart. Priporočamo sodoben brskalnik (Chrome, Firefox,
+Edge ali Safari), ki podpira selektor \dat{:has()}.
+
+%=====================================================================
+\section{Navodila za uporabo}
+%=====================================================================
+
+\subsection{Premikanje po strani}
+
+Obiskovalec se po strani premika predvsem z \textbf{glavo}, ki je na vrhu
+vsake strani in ostane vidna tudi med drsenjem. S klikom na logotip
+\emph{ManaVault} ali na \emph{Decki} se vrne na domačo stran, s klikom na
+\emph{Forum} ali \emph{O nas} pa odpre ustrezen razdelek. Gumb
+\emph{Prijava} odpre obrazec za prijavo, gumb \emph{Košarica} pa
+košarico; številka na gumbu kaže število izdelkov v njej. Na dnu vsake
+strani je \textbf{noga} z dodatnimi povezavami. Na strani decka in teme
+na forumu so nad naslovom tudi \textbf{drobtinice} (npr.
+\emph{Decki › Standard › Mono Red Aggro}), s katerimi se vrnemo na
+nadrejeno stran.
+
+\subsection{Domača stran: katalog deckov}
+
+Domača stran (slika~\ref{fig:index}) se začne z uvodnim pasom in gumbom
+\emph{Razišči decke}, ki stran pomakne do kataloga. Na levi strani so
+\textbf{filtri}: obiskovalec lahko izbere enega ali več formatov
+(Standard, Modern, Commander, Pauper), barve mane (W, U, B, R, G) in z
+drsnikom določi najvišjo ceno, nato pa klikne \emph{Uporabi filtre}.
+Izbrani filtri se obarvajo zlato. Desno zgoraj lahko decke razvrsti po
+datumu, ceni ali oceni.
+
+Vsak deck je prikazan na kartici s sliko značilne karte, formatom, oceno,
+barvo in ceno. S klikom na \emph{Podrobnosti} se odpre stran decka. Pod
+mrežo so gumbi za oštevilčenje strani.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{index.png}
+  \caption{Domača stran s katalogom deckov in filtri (\dat{index.html}).}
+  \label{fig:index}
+\end{figure}
+
+\subsection{Podrobnosti decka}
+
+Na strani decka (slika~\ref{fig:deck}) obiskovalec vidi veliko sliko
+značilne karte in tri manjše slike drugih kart iz decka, format, slog
+igre, barvo, oceno, kratek opis, ceno in stanje zaloge. Pod ceno lahko:
+\begin{itemize}
+  \item vpiše \textbf{količino} in klikne \emph{Dodaj v košarico}, s čimer
+    se odpre košarica;
+  \item klikne \emph{Seznam želja}, ki ga preusmeri na prijavo, saj je
+    seznam želja na voljo le prijavljenim uporabnikom;
+  \item klikne \emph{Decklist}, ki ga pomakne do seznama kart.
+\end{itemize}
+V okvirju pod gumbi sta prikazani \textbf{mana curve} (razporeditev kart
+po ceni mane) in \textbf{razmerje barv}. Spodaj sta seznam kart decka s
+številom kopij in tipom karte ter opis strategije. Na dnu so
+\textbf{komentarji} drugih igralcev; za objavo komentarja mora biti
+obiskovalec prijavljen, zato ga gumb \emph{Objavi} preusmeri na prijavo.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{deck.png}
+  \caption{Stran s podrobnostmi decka (\dat{deck.html}).}
+  \label{fig:deck}
+\end{figure}
+
+\subsection{Košarica in oddaja naročila}
+
+V košarici (slika~\ref{fig:kosarica}) so našteti izbrani decki. Pri vsakem
+lahko obiskovalec spremeni količino ali ga s klikom na \emph{Odstrani}
+odstrani. Gumb \emph{Nadaljuj z nakupovanjem} ga vrne v katalog.
+
+Pod izdelki vpiše \textbf{podatke za dostavo} (ime, priimek, naslov,
+poštno številko in kraj, e-pošto in telefon) in izbere \textbf{način
+plačila}: kartica, PayPal ali plačilo po povzetju. Na desni je
+\textbf{povzetek naročila} z vmesno vsoto, dostavo, popustom in skupnim
+zneskom. Obiskovalec lahko vpiše kodo za popust in klikne \emph{Uporabi},
+naročilo pa odda z gumbom \emph{Oddaj naročilo}. Dostava je pri naročilih
+nad 50~\texteuro{} brezplačna.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{kosarica.png}
+  \caption{Košarica s podatki za dostavo in povzetkom naročila (\dat{kosarica.html}).}
+  \label{fig:kosarica}
+\end{figure}
+
+\subsection{Forum}
+
+Forum (slika~\ref{fig:forum}) ima na levi seznam \textbf{kategorij} (Vse
+teme, Decki, Pomoč, Skupnost, Novice) s številom tem v vsaki. Na desni sta
+iskalno polje za iskanje po forumu in seznam tem. Pri vsaki temi so
+prikazani naslov, avtor, čas objave, kategorija ter število odgovorov in
+ogledov. Prva tema je \textbf{pripeta} in je vedno na vrhu; s klikom nanjo
+se odpre stran teme. Z gumbom \emph{Nova tema} obiskovalec začne nov
+pogovor; ker za to potrebuje račun, ga gumb preusmeri na prijavo.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{forum.png}
+  \caption{Seznam tem na forumu (\dat{forum.html}).}
+  \label{fig:forum}
+\end{figure}
+
+\subsection{Tema na forumu}
+
+Stran teme (slika~\ref{fig:tema}) prikazuje naslov teme, oznaki
+\emph{Pripeto} in kategorijo, število odgovorov in ogledov ter objavo z
+imenom avtorja in časom objave. V tej temi je objavljena izmišljena
+zgodba o dveh igralcih Mono Red Aggro deckov na turnirju. Obiskovalec
+se na seznam tem vrne z gumbom \emph{Nazaj na forum} na dnu strani ali s
+povezavo \emph{Forum} v drobtinicah.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{tema.png}
+  \caption{Pripeta tema na forumu (\dat{tema.html}); prikazan je zgornji del strani.}
+  \label{fig:tema}
+\end{figure}
+
+\subsection{Prijava}
+
+Na strani za prijavo (slika~\ref{fig:prijava}) obiskovalec vpiše
+e-poštni naslov in geslo, po želji označi \emph{Zapomni si me} in klikne
+\emph{Prijava}. Na voljo sta še prijava z Google računom in povezava
+\emph{Pozabljeno geslo?}. Kdor še nima računa, klikne
+\emph{Registracija}. Po prijavi lahko uporabnik spremlja naročila,
+shranjuje decke na seznam želja in sodeluje na forumu.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{prijava.png}
+  \caption{Stran za prijavo (\dat{prijava.html}).}
+  \label{fig:prijava}
+\end{figure}
+
+\subsection{O nas}
+
+Stran \emph{O nas} (slika~\ref{fig:onas}) predstavi ManaVault: vizijo,
+zgodovino in ponudbo (naši decki, nakup deckov, forum in blog). Na dnu je
+razdelek \emph{Kontakt}, do katerega obiskovalec pride tudi neposredno s
+povezavo \emph{Kontakt} v nogi. Gumb \emph{Oglej si decke} ga vodi v
+katalog.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{o-nas.png}
+  \caption{Stran O nas (\dat{o-nas.html}).}
+  \label{fig:onas}
+\end{figure}
+
+\subsection{Omejitve prototipa}
+
+Ker je stran statični prototip brez JavaScripta in strežniškega dela,
+nekatere funkcije za zdaj le prikazujejo predviden videz:
+\begin{itemize}
+  \item iskanje, filtri, razvrščanje in oštevilčenje strani ne spremenijo
+    prikazanih deckov;
+  \item vsi decki v katalogu vodijo na isto stran s podrobnostmi
+    (\emph{Mono Red Aggro});
+  \item vsebina košarice in zneski so vnaprej vpisani, dodajanje in
+    odstranjevanje izdelkov se ne shrani;
+  \item prijava, registracija, oddaja naročila in objava komentarjev ne
+    pošiljajo podatkov, ampak obiskovalca le preusmerijo na naslednjo stran.
+\end{itemize}
+Te funkcije so načrtovane za naslednje različice in so opisane v datoteki
+\dat{FUNKCIONALNOSTI.md}.
+
+\end{document}
