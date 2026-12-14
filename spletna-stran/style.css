@@ -307,6 +307,24 @@ textarea.input { resize: vertical; }
 .count b { font-size: 1.35rem; color: var(--gold-light); }
 .pinned { border-color: rgba(214, 169, 78, .5); }
 
+a.topic { color: inherit; }
+a.topic b:first-child { transition: color .2s; }
+a.topic:hover b:first-child { color: var(--gold-light); }
+
+/* ---------- 4b. Tema na forumu ---------- */
+.thread { max-width: 900px; }
+.thread-head { margin-bottom: 26px; }
+.thread-head h1 { margin-bottom: 10px; }
+.post { display: grid; grid-template-columns: auto 1fr; gap: 18px; margin-bottom: 16px; }
+.post.op { border-color: rgba(214, 169, 78, .55); background: linear-gradient(180deg, rgba(214, 169, 78, .08), var(--surface) 40%); }
+.post-head { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; margin-bottom: 6px; }
+.post-body p + p, .post-body ol + p { margin-top: 10px; }
+.post-body ol { margin: 10px 0 0 20px; display: flex; flex-direction: column; gap: 6px; }
+.post-body blockquote { border-left: 3px solid var(--gold); padding: 6px 12px; margin-bottom: 8px; color: var(--muted); background: var(--surface-2); border-radius: 0 8px 8px 0; font-style: italic; }
+.reply { margin-top: 28px; }
+.reply .comment-form { align-items: stretch; margin: 0; }
+.reply-actions { flex-wrap: wrap; }
+
 /* ---------- 5. Prijava ---------- */
 .login-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: stretch; }
 .login-hero { margin: 0; display: flex; flex-direction: column; justify-content: center; min-height: 520px; }
