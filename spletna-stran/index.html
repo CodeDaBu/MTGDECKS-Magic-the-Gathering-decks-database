@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ManaVault – preizkušeni MTG decki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark"></span>ManaVault</a>
+      <nav class="nav">
+        <a href="index.html" class="active">Decki</a>
+        <a href="forum.html">Forum</a>
+        <a href="o-nas.html">O nas</a>
+      </nav>
+      <div class="header-actions">
+        <input class="input search" type="search" placeholder="Išči decke …" aria-label="Iskanje deckov">
+        <a class="btn" href="prijava.html">Prijava</a>
+        <a class="btn gold" href="kosarica.html">Košarica <span class="badge">2</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero">
+        <h1>Mono Red Aggro decki, <em>pripravljeni za igro</em></h1>
+        <p>Specializirani smo za rdeče agresivne decke, ki zmagajo hitro. Vsakega sestavi in preizkusi naša ekipa, ti pa izberi format, naroči in igraj že ta vikend na lokalnem turnirju.</p>
+        <a class="btn gold big" href="#decki">Razišči decke →</a>
+      </section>
+
+      <div class="catalog" id="decki">
+        <aside class="panel filters">
+          <h2>Filtri</h2>
+          <div>
+            <span class="label">Format</span>
+            <label class="chip toggle"><input type="checkbox" checked>Standard</label>
+            <label class="chip toggle"><input type="checkbox">Modern</label>
+            <label class="chip toggle"><input type="checkbox">Commander</label>
+            <label class="chip toggle"><input type="checkbox">Pauper</label>
+          </div>
+          <div>
+            <span class="label">Barve</span>
+            <div class="manas">
+              <label class="toggle"><input type="checkbox"><span class="mana w">W</span></label>
+              <label class="toggle"><input type="checkbox"><span class="mana u">U</span></label>
+              <label class="toggle"><input type="checkbox"><span class="mana b">B</span></label>
+              <label class="toggle"><input type="checkbox" checked><span class="mana r">R</span></label>
+              <label class="toggle"><input type="checkbox"><span class="mana g">G</span></label>
+            </div>
+          </div>
+          <div>
+            <span class="label">Najvišja cena</span>
+            <input class="range" type="range" min="20" max="150" value="120" aria-label="Najvišja cena">
+            <div class="row small muted"><span>€ 20</span><span>€ 150</span></div>
+          </div>
+          <button class="btn gold block" type="button">Uporabi filtre</button>
+        </aside>
+
+        <section>
+          <div class="catalog-head">
+            <h1>Naši Mono Red Aggro decki</h1>
+            <select class="input" aria-label="Razvrsti">
+              <option>Razvrsti: najnovejši</option>
+              <option>Cena: od najnižje</option>
+              <option>Cena: od najvišje</option>
+              <option>Najbolje ocenjeni</option>
+            </select>
+          </div>
+          <div class="grid">
+            <article class="card">
+              <div class="art has-img art-r"><img src="https://api.scryfall.com/cards/named?exact=Monastery+Swiftspear&amp;format=image&amp;version=art_crop" alt="Monastery Swiftspear" loading="lazy"><b class="tag">Standard · Aggro</b></div>
+              <div class="card-body">
+                <h3>Mono Red Aggro</h3>
+                <div class="signature">Značilna karta: <b>Monastery Swiftspear</b></div>
+                <div class="row meta"><span><span class="stars">★★★★☆</span> (12)</span><span><span class="mana sm r">R</span></span></div>
+                <div class="row"><span class="price-sm">€ 49,90</span><a class="btn" href="deck.html">Podrobnosti →</a></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="art has-img art-r"><img src="https://api.scryfall.com/cards/named?exact=Soul-Scar+Mage&amp;format=image&amp;version=art_crop" alt="Soul-Scar Mage" loading="lazy"><b class="tag">Modern · Aggro</b></div>
+              <div class="card-body">
+                <h3>Mono Red Prowess</h3>
+                <div class="signature">Značilna karta: <b>Soul-Scar Mage</b></div>
+                <div class="row meta"><span><span class="stars">★★★★★</span> (8)</span><span><span class="mana sm r">R</span></span></div>
+                <div class="row"><span class="price-sm">€ 64,00</span><a class="btn" href="deck.html">Podrobnosti →</a></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="art has-img art-r"><img src="https://api.scryfall.com/cards/named?exact=Krenko,+Mob+Boss&amp;format=image&amp;version=art_crop" alt="Krenko, Mob Boss" loading="lazy"><b class="tag">Commander · Aggro</b></div>
+              <div class="card-body">
+                <h3>Krenko Goblini</h3>
+                <div class="signature">Značilna karta: <b>Krenko, Mob Boss</b></div>
+                <div class="row meta"><span><span class="stars">★★★★☆</span> (5)</span><span><span class="mana sm r">R</span></span></div>
+                <div class="row"><span class="price-sm">€ 89,00</span><a class="btn" href="deck.html">Podrobnosti →</a></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="art has-img art-r"><img src="https://api.scryfall.com/cards/named?exact=Kuldotha+Rebirth&amp;format=image&amp;version=art_crop" alt="Kuldotha Rebirth" loading="lazy"><b class="tag">Pauper · Aggro</b></div>
+              <div class="card-body">
+                <h3>Mono Red Kuldotha</h3>
+                <div class="signature">Značilna karta: <b>Kuldotha Rebirth</b></div>
+                <div class="row meta"><span><span class="stars">★★★★☆</span> (9)</span><span><span class="mana sm r">R</span></span></div>
+                <div class="row"><span class="price-sm">€ 22,50</span><a class="btn" href="deck.html">Podrobnosti →</a></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="art has-img art-r"><img src="https://api.scryfall.com/cards/named?exact=Fireblast&amp;format=image&amp;version=art_crop" alt="Fireblast" loading="lazy"><b class="tag">Pauper · Aggro</b></div>
+              <div class="card-body">
+                <h3>Mono Red Sligh</h3>
+                <div class="signature">Značilna karta: <b>Fireblast</b></div>
+                <div class="row meta"><span><span class="stars">★★★★☆</span> (7)</span><span><span class="mana sm r">R</span></span></div>
+                <div class="row"><span class="price-sm">€ 19,90</span><a class="btn" href="deck.html">Podrobnosti →</a></div>
+              </div>
+            </article>
+            <article class="card">
+              <div class="art has-img art-r"><img src="https://api.scryfall.com/cards/named?exact=Goblin+Guide&amp;format=image&amp;version=art_crop" alt="Goblin Guide" loading="lazy"><b class="tag">Modern · Aggro</b></div>
+              <div class="card-body">
+                <h3>Mono Red Burn</h3>
+                <div class="signature">Značilna karta: <b>Goblin Guide</b></div>
+                <div class="row meta"><span><span class="stars">★★★★★</span> (15)</span><span><span class="mana sm r">R</span></span></div>
+                <div class="row"><span class="price-sm">€ 54,90</span><a class="btn" href="deck.html">Podrobnosti →</a></div>
+              </div>
+            </article>
+          </div>
+          <nav class="pagination" aria-label="Strani">
+            <a href="#decki">‹</a><a class="on" href="#decki">1</a><a href="#decki">2</a><a href="#decki">3</a><a href="#decki">›</a>
+          </nav>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="logo" href="index.html"><span class="logo-mark"></span>ManaVault</a>
+      <nav>
+        <a href="o-nas.html">O nas</a>
+        <a href="o-nas.html#kontakt">Kontakt</a>
+        <a href="forum.html">Forum</a>
+        <a href="prijava.html">Moj račun</a>
+      </nav>
+      <span>© 2026 ManaVault · Maribor</span>
+    </div>
+  </footer>
+</body>
+</html>
