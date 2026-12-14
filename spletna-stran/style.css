@@ -321,6 +321,9 @@ a.topic:hover b:first-child { color: var(--gold-light); }
 .post-body p + p, .post-body ol + p { margin-top: 10px; }
 .post-body ol { margin: 10px 0 0 20px; display: flex; flex-direction: column; gap: 6px; }
 .post-body blockquote { border-left: 3px solid var(--gold); padding: 6px 12px; margin-bottom: 8px; color: var(--muted); background: var(--surface-2); border-radius: 0 8px 8px 0; font-style: italic; }
+.post.story { border-color: rgba(220, 75, 59, .5); background: linear-gradient(180deg, rgba(220, 75, 59, .08), var(--surface) 30%); }
+.post.story .post-body p { margin-top: 10px; line-height: 1.7; }
+.story-title { font-family: "Cinzel", Georgia, serif; font-size: 1.4rem; color: var(--gold-light); margin: 4px 0 6px; }
 .reply { margin-top: 28px; }
 .reply .comment-form { align-items: stretch; margin: 0; }
 .reply-actions { flex-wrap: wrap; }
