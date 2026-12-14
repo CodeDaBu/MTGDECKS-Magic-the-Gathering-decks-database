@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Košarica – ManaVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark"></span>ManaVault</a>
+      <nav class="nav">
+        <a href="index.html">Decki</a>
+        <a href="forum.html">Forum</a>
+        <a href="o-nas.html">O nas</a>
+      </nav>
+      <div class="header-actions">
+        <input class="input search" type="search" placeholder="Išči decke …" aria-label="Iskanje deckov">
+        <a class="btn" href="prijava.html">Prijava</a>
+        <a class="btn gold" href="kosarica.html">Košarica <span class="badge">2</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <div class="page-title"><h1>Košarica</h1><span class="muted">2 izdelka</span></div>
+
+      <div class="cart">
+        <div>
+          <div class="panel cart-item">
+            <div class="art art-r"><span></span></div>
+            <div><b>Mono Red Aggro</b><div class="muted small">Standard <span class="mana sm r">R</span></div></div>
+            <input class="input qty" type="number" min="1" max="10" value="1" aria-label="Količina">
+            <b class="price-sm">€ 49,90</b>
+            <a class="remove" href="kosarica.html">✕ Odstrani</a>
+          </div>
+          <div class="panel cart-item">
+            <div class="art art-wu"><span></span></div>
+            <div><b>Azorius Control</b><div class="muted small">Modern <span class="mana sm w">W</span><span class="mana sm u">U</span></div></div>
+            <input class="input qty" type="number" min="1" max="10" value="1" aria-label="Količina">
+            <b class="price-sm">€ 89,00</b>
+            <a class="remove" href="kosarica.html">✕ Odstrani</a>
+          </div>
+          <a class="btn" href="index.html">← Nadaljuj z nakupovanjem</a>
+
+          <h2 class="section-gap">Podatki za dostavo</h2>
+          <form class="form-grid" id="narocilo">
+            <input class="input" placeholder="Ime" aria-label="Ime">
+            <input class="input" placeholder="Priimek" aria-label="Priimek">
+            <input class="input" placeholder="Ulica in hišna št." aria-label="Ulica in hišna številka">
+            <input class="input" placeholder="Poštna št. in kraj" aria-label="Poštna številka in kraj">
+            <input class="input" type="email" placeholder="E-pošta" aria-label="E-pošta">
+            <input class="input" type="tel" placeholder="Telefon" aria-label="Telefon">
+          </form>
+
+          <h2 class="section-gap">Način plačila</h2>
+          <div class="pay">
+            <label><input type="radio" name="placilo" checked> 💳 Kartica</label>
+            <label><input type="radio" name="placilo"> PayPal</label>
+            <label><input type="radio" name="placilo"> Po povzetju</label>
+          </div>
+        </div>
+
+        <aside class="panel summary">
+          <h2>Povzetek naročila</h2>
+          <div class="row"><span class="muted">Vmesna vsota</span><span>€ 138,90</span></div>
+          <div class="row"><span class="muted">Dostava</span><span>€ 0,00</span></div>
+          <div class="row"><span class="muted">Popust</span><span>– € 0,00</span></div>
+          <div class="row total"><span>Skupaj</span><span>€ 138,90</span></div>
+          <div class="row"><input class="input" placeholder="Koda za popust" aria-label="Koda za popust"><button class="btn" type="button">Uporabi</button></div>
+          <button class="btn gold block big" type="submit" form="narocilo">Oddaj naročilo</button>
+          <small class="muted center">🔒 Varno plačilo · brezplačna dostava nad € 50</small>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="logo" href="index.html"><span class="logo-mark"></span>ManaVault</a>
+      <nav>
+        <a href="o-nas.html">O nas</a>
+        <a href="o-nas.html#kontakt">Kontakt</a>
+        <a href="forum.html">Forum</a>
+        <a href="prijava.html">Moj račun</a>
+      </nav>
+      <span>© 2026 ManaVault · Maribor</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prijava – ManaVault</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="logo" href="index.html"><span class="logo-mark"></span>ManaVault</a>
+      <nav class="nav">
+        <a href="index.html">Decki</a>
+        <a href="forum.html">Forum</a>
+        <a href="o-nas.html">O nas</a>
+      </nav>
+      <div class="header-actions">
+        <input class="input search" type="search" placeholder="Išči decke …" aria-label="Iskanje deckov">
+        <a class="btn" href="prijava.html">Prijava</a>
+        <a class="btn gold" href="kosarica.html">Košarica <span class="badge">2</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap login-wrap">
+      <section class="hero login-hero">
+        <h1>Dobrodošel <em>nazaj!</em></h1>
+        <p>Prijavi se in spremljaj svoja naročila, shranjuj najljubše decke in sodeluj v pogovorih na forumu.</p>
+        <div class="manas"><span class="mana w">W</span><span class="mana u">U</span><span class="mana b">B</span><span class="mana r">R</span><span class="mana g">G</span></div>
+      </section>
+
+      <form class="panel login" action="forum.html">
+        <h1>Prijava</h1>
+        <label class="label" for="email">E-pošta</label>
+        <input class="input" id="email" type="email" placeholder="ime@primer.si">
+        <label class="label" for="geslo">Geslo</label>
+        <input class="input" id="geslo" type="password" placeholder="••••••••">
+        <div class="row small"><label class="check"><input type="checkbox"> Zapomni si me</label><a class="link-gold" href="prijava.html">Pozabljeno geslo?</a></div>
+        <button class="btn gold block big" type="submit">Prijava</button>
+        <div class="divider">ali</div>
+        <button class="btn block" type="button">G&nbsp; Prijava z Google</button>
+        <p class="center small muted">Še nimaš računa? <a class="link-gold" href="prijava.html">Registracija</a></p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="logo" href="index.html"><span class="logo-mark"></span>ManaVault</a>
+      <nav>
+        <a href="o-nas.html">O nas</a>
+        <a href="o-nas.html#kontakt">Kontakt</a>
+        <a href="forum.html">Forum</a>
+        <a href="prijava.html">Moj račun</a>
+      </nav>
+      <span>© 2026 ManaVault · Maribor</span>
+    </div>
+  </footer>
+</body>
+</html>
